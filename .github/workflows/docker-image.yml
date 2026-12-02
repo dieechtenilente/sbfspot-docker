@@ -7,20 +7,18 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
   schedule:
-  - cron: "0 6 1 * *"
+  - cron: "0 6 * * 0"
 
 jobs:
-
   build:
-
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
     - name: Check out the repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7
 
     - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v2
+      uses: docker/setup-buildx-action@v4
 
     - name: Log in to GitHub Docker registry
       uses: docker/login-action@v2
@@ -38,3 +36,14 @@ jobs:
       run: |
         docker push ghcr.io/${{ github.repository }}/sbfspot:$(date +'%y%m%d')
         docker push ghcr.io/${{ github.repository }}/sbfspot:latest
+
+    - name: Push newest tag
+      run: |
+        git config user.name "github-actions"
+        git config user.email "actions@github.com"
+
+        echo "ghcr.io/${{ github.repository }}/sbfspot:$(date +'%y%m%d')" > current-tag.txt
+        git add current-tag.txt
+        git commit -m "Updated to tag $(date +'%y%m%d')"
+
+        git push
