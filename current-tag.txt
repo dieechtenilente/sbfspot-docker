@@ -1,1 +1,1 @@
-ghcr.io/dieechtenilente/sbfspot-docker/sbfspot:261213
+ghcr.io/dieechtenilente/sbfspot-docker/sbfspot:261220
